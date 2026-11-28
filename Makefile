@@ -1,37 +1,13 @@
-NAME		?=	images
-VERSION		?=	1.0.0
-ENV			?=	
-
-
-PACKAGES	=	JPEG					\
-				PNG						\
-				tbaricault_colors		\
-				tbaricault_filesystem	\
-				tbaricault_math
-
-TARGETS		=	JPEG::JPEG				\
-				PNG::PNG				\
-				tbaricault::colors		\
-				tbaricault::filesystem	\
-				tbaricault::math
-
-SRC			=	Image
+ENV	?=	
 
 
 all: build
 
 configure:
-	@cmake							\
-		-B build 					\
-		-DNAME="$(NAME)"			\
-		-DVERSION="$(VERSION)"		\
-		-DENV="$(ENV)"				\
-		-DPACKAGES="$(PACKAGES)"	\
-		-DTARGETS="$(TARGETS)"		\
-		-DSRC="$(SRC)"
+	@cmake -S . -B build -DENV="$(ENV)"
 
 build: configure
-	@cmake --build build
+	@cmake --build build --parallel
 
 clean:
 	@rm -dfr build
